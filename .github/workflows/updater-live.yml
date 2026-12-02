@@ -1,0 +1,15 @@
+name: updater live smoke
+
+on:
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scrape a few ridings from 338canada
+        run: make test_live

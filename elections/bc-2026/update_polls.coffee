@@ -7,7 +7,7 @@ puppeteer     = require 'puppeteer-extra'
 StealthPlugin = require 'puppeteer-extra-plugin-stealth'
 puppeteer.use StealthPlugin()
 
-DISTRICTS_URL = 'https://338canada.com/bc/districts.htm'
+DISTRICTS_URL = process.env.DISTRICTS_URL or 'https://338canada.com/bc/districts.htm'
 
 NUM_RIDINGS = 93
 
@@ -96,9 +96,12 @@ do ->
 
     await exec "git pull --rebase --autostash" if LIMIT is NUM_RIDINGS and PUSH
 
+    browserArgs = ['--window-size=1440,900']
+    browserArgs.push '--no-sandbox', '--disable-setuid-sandbox' if process.env.PUPPETEER_NO_SANDBOX
+
     browser = await puppeteer.launch
       headless: !process.env.HEADFUL
-      args: ['--window-size=1440,900']
+      args: browserArgs
     page = await browser.newPage()
     await page.setViewport width: 1440, height: 900
 

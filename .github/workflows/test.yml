@@ -1,0 +1,19 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run test suite in Docker
+        run: make test
+
+      - name: Audit dependencies
+        run: docker compose run --rm --no-deps test npm audit --audit-level=high

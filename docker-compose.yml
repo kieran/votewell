@@ -49,6 +49,22 @@ services:
       votewell:
         ipv4_address: 192.168.98.102
 
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: test
+    command: npm test
+    environment:
+      PUPPETEER_NO_SANDBOX: "1"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    init: true
+    networks:
+      votewell:
+        ipv4_address: 192.168.98.104
+
   mongodb:
     build:
       context: .

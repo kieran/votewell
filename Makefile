@@ -7,7 +7,7 @@ PORT ?= 3000
 
 include .env.${NODE_ENV}
 
-.PHONY: nvm install election/ clean run dist update_polls start_mongo stop_mongo seed_mongo docker_run
+.PHONY: nvm install election/ clean run dist test test_live update_polls start_mongo stop_mongo seed_mongo docker_run
 
 node_modules/:
 	@npm i
@@ -31,6 +31,14 @@ api: install
 
 dist: install
 	@npm run dist
+
+test:
+	@docker compose build test
+	@docker compose run --rm test
+
+test_live:
+	@docker compose build test
+	@docker compose run --rm test npm run test:live
 
 update_polls: install
 	@npm run update_polls

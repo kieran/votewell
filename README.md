@@ -17,6 +17,18 @@ make run
 make dist
 ```
 
+### tests:
+```console
+make test
+```
+
+The suite runs in Docker and covers the API, a built-site browser smoke test,
+and the poll updater against a fixture. To scrape a few live ridings from
+338canada instead:
+```console
+make test_live
+```
+
 ## Sources
 
 [Poll data](https://338canada.com)
