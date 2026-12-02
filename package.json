@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@koa/cors": "^2.2.3",
-    "@sentry/browser": "^5.30.0",
+    "@sentry/browser": "^7.119.1",
     "@sentry/node": "^5.30.0",
     "@turf/tag": "^5.1.5",
     "axios": "^0.21.4",
