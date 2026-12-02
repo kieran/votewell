@@ -20,7 +20,7 @@
     "update_polls": "npx coffee election/update_polls.coffee"
   },
   "dependencies": {
-    "@koa/cors": "^2.2.3",
+    "@koa/cors": "^5.0.0",
     "@sentry/browser": "^5.30.0",
     "@sentry/node": "^5.30.0",
     "@turf/tag": "^5.1.5",
