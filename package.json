@@ -27,7 +27,7 @@
     "@sentry/browser": "^7.120.4",
     "@sentry/node": "^7.120.4",
     "@turf/tag": "^5.1.5",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "cheerio": "^1.2.0",
     "classnames": "^2.5.1",
     "coffeescript": "^2.7.1",
